@@ -1,0 +1,20 @@
+{
+  "name": "elbek-exam-pg",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --env-file=.env --watch src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.2",
+  "dependencies": {
+    "argon2": "^0.44.0",
+    "fastify": "^5.8.4",
+    "pg": "^8.20.0"
+  }
+}
