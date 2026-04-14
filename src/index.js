@@ -56,5 +56,37 @@ app.post("/signup", async (req, res)=>{
 	});
 })
 
+app.post("/signin", async (req, res)=>{
+
+
+	let { email, password } = req.body;
+
+	let sql1 = `
+		select * from users where email = $1
+	`
+	const result = await query( sql1, [email]);
+	if(!!result.rows.length){
+		const user = result.rows[0];
+		console.log(user)
+		const isvalid = await argon2.verify(user.password, password);
+		if(!isvalid){
+			return res.code(401).send({
+				"message": "wrong password!!!"
+			})
+		}
+		const sql = `
+			select email, is_admin from users where email = $1
+		`
+		const sqlresult = await query(sql, [email]);
+
+		return res.send(sqlresult.rows)
+	} else {
+		return res.send({
+			"message": "user not found"
+		})
+	}
+
+})
+
 
 app.listen({port: process.env.PORT}) 
