@@ -28,7 +28,7 @@ app.get("/users",async (req, res)=>{
 	
 })
 
-app.post("/users", async (req, res)=>{
+app.post("/signup", async (req, res)=>{
 
 
 	let { email, password, is_admin } = req.body;
